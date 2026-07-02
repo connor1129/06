@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Quest</title>
+  <link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <main class="container">
+    <header class="brand-header">
+      <div class="brand-mark">
+        <img
+          src="img/cw_logo.png"
+          alt="charity: water"
+          onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+        >
+        <span class="brand-fallback" hidden>charity: water</span>
+      </div>
+      <h1>Water Quest</h1>
+      <p class="game-instructions">Click as many water cans as you can in 30 seconds. Score 20 or more to win.</p>
+    </header>
+
+    <section class="stats" aria-label="Game stats">
+      <p><span class="stat-label">Score</span><span id="current-cans">0</span></p>
+      <p><span class="stat-label">Time Left</span><span><span id="timer">30</span>s</span></p>
+    </section>
+
+    <p id="game-message" class="game-message" aria-live="polite">Press Start Game when you are ready.</p>
+    <div class="game-grid" aria-label="Water can game grid"></div>
+    <button id="start-game" type="button">Start Game</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
