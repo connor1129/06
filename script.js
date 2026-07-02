@@ -1,7 +1,23 @@
-const WINNING_SCORE = 20;
-const GAME_TIME = 30;
-const SPAWN_SPEED = 850;
-const WATER_CAN_IMAGE = "water-can-transparent.png";
+const DIFFICULTY_SETTINGS = {
+  easy: {
+    label: "Easy",
+    winningScore: 12,
+    gameTime: 35,
+    spawnSpeed: 1000
+  },
+  normal: {
+    label: "Normal",
+    winningScore: 20,
+    gameTime: 30,
+    spawnSpeed: 850
+  },
+  hard: {
+    label: "Hard",
+    winningScore: 28,
+    gameTime: 25,
+    spawnSpeed: 650
+  }
+};
 
 const winningMessages = [
   "You did it! Clean water champion!",
@@ -10,22 +26,26 @@ const winningMessages = [
 ];
 
 const losingMessages = [
-  "Nice effort. Try again and go for 20!",
+  "Nice effort. Try again and go for the goal!",
   "So close. Start another round and keep collecting!",
   "Good hustle. Give it another shot!"
 ];
 
+let selectedDifficulty = DIFFICULTY_SETTINGS.normal;
 let currentCans = 0;
-let timeLeft = GAME_TIME;
+let timeLeft = selectedDifficulty.gameTime;
 let gameActive = false;
 let spawnInterval;
 let timerInterval;
 
 const grid = document.querySelector(".game-grid");
 const scoreDisplay = document.getElementById("current-cans");
+const goalDisplay = document.getElementById("goal-score");
 const timerDisplay = document.getElementById("timer");
 const messageDisplay = document.getElementById("game-message");
 const startButton = document.getElementById("start-game");
+const difficultySelect = document.getElementById("difficulty");
+const difficultyDetails = document.getElementById("difficulty-details");
 
 function createGrid() {
   grid.innerHTML = "";
@@ -37,8 +57,13 @@ function createGrid() {
   }
 }
 
+function updateDifficultyDetails() {
+  difficultyDetails.textContent = `${selectedDifficulty.label}: Score ${selectedDifficulty.winningScore} in ${selectedDifficulty.gameTime} seconds.`;
+}
+
 function updateStats() {
   scoreDisplay.textContent = currentCans;
+  goalDisplay.textContent = selectedDifficulty.winningScore;
   timerDisplay.textContent = timeLeft;
 }
 
@@ -76,21 +101,24 @@ function startTimer() {
 }
 
 function startGame() {
+  selectedDifficulty = DIFFICULTY_SETTINGS[difficultySelect.value];
   currentCans = 0;
-  timeLeft = GAME_TIME;
+  timeLeft = selectedDifficulty.gameTime;
   gameActive = true;
 
   clearInterval(spawnInterval);
   clearInterval(timerInterval);
   createGrid();
+  updateDifficultyDetails();
   updateStats();
 
   messageDisplay.textContent = "Go!";
   messageDisplay.classList.remove("is-losing");
   startButton.disabled = true;
+  difficultySelect.disabled = true;
 
   spawnWaterCan();
-  spawnInterval = setInterval(spawnWaterCan, SPAWN_SPEED);
+  spawnInterval = setInterval(spawnWaterCan, selectedDifficulty.spawnSpeed);
   startTimer();
 }
 
@@ -102,7 +130,7 @@ function endGame() {
   clearInterval(timerInterval);
   clearWaterCans();
 
-  const playerWon = currentCans >= WINNING_SCORE;
+  const playerWon = currentCans >= selectedDifficulty.winningScore;
   const message = playerWon
     ? getRandomMessage(winningMessages)
     : getRandomMessage(losingMessages);
@@ -110,6 +138,7 @@ function endGame() {
   messageDisplay.textContent = message;
   messageDisplay.classList.toggle("is-losing", !playerWon);
   startButton.disabled = false;
+  difficultySelect.disabled = false;
   startButton.textContent = "Play Again";
 }
 
@@ -120,10 +149,18 @@ grid.addEventListener("click", (event) => {
   updateStats();
   clearInterval(spawnInterval);
   spawnWaterCan();
-  spawnInterval = setInterval(spawnWaterCan, SPAWN_SPEED);
+  spawnInterval = setInterval(spawnWaterCan, selectedDifficulty.spawnSpeed);
+});
+
+difficultySelect.addEventListener("change", () => {
+  selectedDifficulty = DIFFICULTY_SETTINGS[difficultySelect.value];
+  timeLeft = selectedDifficulty.gameTime;
+  updateDifficultyDetails();
+  updateStats();
 });
 
 startButton.addEventListener("click", startGame);
 
 createGrid();
+updateDifficultyDetails();
 updateStats();

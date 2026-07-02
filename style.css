@@ -19,7 +19,7 @@
 }
 
 body {
-  font-family: Avenir, "Proxima Nova", Arial, sans-serif;
+  font-family: "Proxima Nova", Avenir, "Avenir Next", Montserrat, Arial, sans-serif;
   margin: 0;
   min-height: 100vh;
   padding: clamp(16px, 4vw, 36px);
@@ -81,9 +81,47 @@ h1 {
   color: var(--muted);
 }
 
+.difficulty-panel {
+  display: grid;
+  grid-template-columns: auto minmax(140px, 1fr);
+  gap: 10px 14px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: var(--soft-surface);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.difficulty-panel label {
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.difficulty-panel select {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background-color: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+}
+
+.difficulty-panel p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 20px;
 }
@@ -111,11 +149,32 @@ h1 {
 }
 
 #current-cans,
+#goal-score,
 #timer {
   font-size: clamp(26px, 6vw, 38px);
   line-height: 1;
   font-weight: 900;
   color: var(--cw-blue);
+}
+
+.badge-tray {
+  min-height: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.progress-badge {
+  padding: 8px 12px;
+  background-color: rgba(255, 201, 7, 0.2);
+  border: 2px solid rgba(255, 201, 7, 0.62);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  animation: badgePop 0.25s ease-out;
 }
 
 .game-message {
@@ -209,8 +268,23 @@ h1 {
   background: var(--cw-blue);
 }
 
+.point-popup {
+  position: absolute;
+  z-index: 2;
+  color: white;
+  background-color: var(--cw-dark-green);
+  border: 2px solid white;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 14px;
+  font-weight: 900;
+  pointer-events: none;
+  animation: floatAway 0.6s ease-out forwards;
+}
+
 .water-can:focus-visible,
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
   outline: 4px solid var(--cw-orange);
   outline-offset: 3px;
 }
@@ -222,6 +296,28 @@ button:focus-visible {
 
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.7);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatAway {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.15);
   }
 }
 
@@ -253,11 +349,57 @@ button:focus-visible {
   opacity: 0.7;
 }
 
+.site-footer {
+  width: min(100%, 780px);
+  margin: 18px auto 0;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  color: var(--ink);
+  background-color: var(--cw-yellow);
+  border: 2px solid rgba(31, 41, 51, 0.12);
+  border-radius: 8px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.site-footer a:hover {
+  background-color: #ffd84a;
+  transform: translateY(-1px);
+}
+
+.site-footer a:focus-visible {
+  outline: 4px solid var(--cw-orange);
+  outline-offset: 3px;
+}
+
 @media (max-width: 620px) {
   .container {
     padding: 20px;
   }
 
+  .difficulty-panel,
   .stats {
     grid-template-columns: 1fr;
   }
